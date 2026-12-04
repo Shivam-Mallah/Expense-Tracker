@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create account - Expense Tracker</title>
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dark.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <div class="auth-page">
+    <aside class="auth-side">
+      <a class="brand" href="index.html">
+        <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#3b6cf0"/><rect x="9" y="19" width="4" height="8" rx="1" fill="#fff"/><rect x="16" y="13" width="4" height="14" rx="1" fill="#fff"/><rect x="23" y="8" width="4" height="19" rx="1" fill="#fff"/></svg>
+        <span>Expense Tracker</span>
+      </a>
+      <div>
+        <h1>Start tracking in a minute.</h1>
+        <p class="lead">Create a free account, add your first expense and watch your dashboard come alive.</p>
+        <ul>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7dd3a8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Free, no card needed</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7dd3a8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Your data stays private to your account</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7dd3a8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Works on phone and computer</li>
+        </ul>
+      </div>
+      <div class="small">BCA final year project</div>
+    </aside>
+
+    <main class="auth-main">
+      <form class="auth-card" id="register-form" novalidate>
+        <div>
+          <h2>Create your account</h2>
+          <p class="sub">It only takes a few seconds.</p>
+        </div>
+
+        <div id="form-msg" role="alert" hidden></div>
+
+        <div class="field">
+          <label for="name">Full name</label>
+          <input class="input lg" id="name" name="name" type="text" autocomplete="name" aria-describedby="name-error">
+          <div class="field-error" id="name-error"></div>
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input class="input lg" id="email" name="email" type="email" autocomplete="email" aria-describedby="email-error">
+          <div class="field-error" id="email-error"></div>
+        </div>
+
+        <div class="field">
+          <label for="password">Password (at least 6 characters)</label>
+          <input class="input lg" id="password" name="password" type="password" autocomplete="new-password" aria-describedby="password-error">
+          <div class="field-error" id="password-error"></div>
+        </div>
+
+        <div class="field">
+          <label for="confirm">Confirm password</label>
+          <input class="input lg" id="confirm" name="confirm" type="password" autocomplete="new-password" aria-describedby="confirm-error">
+          <div class="field-error" id="confirm-error"></div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="submit-btn">Create account</button>
+
+        <p class="auth-foot">Already registered? <a href="login.html">Sign in</a></p>
+      </form>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/mock.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

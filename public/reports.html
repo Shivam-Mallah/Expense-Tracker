@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reports - Expense Tracker</title>
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dark.css">
+  <script src="js/theme.js"></script>
+</head>
+<body class="app-body" data-page="reports">
+  <header class="topbar" id="topbar"></header>
+  <div class="app-shell">
+    <nav class="sidebar" id="sidebar" aria-label="Main"></nav>
+
+    <main class="main">
+      <div class="page-head">
+        <div>
+          <h1>Reports</h1>
+          <p id="subtitle">Monthly summary</p>
+        </div>
+        <div class="head-actions">
+          <label class="sr-only" for="rmonth">Month</label>
+          <select class="select select-inline" id="rmonth"></select>
+          <label class="sr-only" for="ryear">Year</label>
+          <select class="select select-inline" id="ryear"></select>
+          <button type="button" class="btn btn-outline" id="csv-btn">Download CSV</button>
+          <button type="button" class="btn btn-primary" id="pdf-btn">Export PDF</button>
+        </div>
+      </div>
+
+      <div class="grid stats">
+        <div class="card stat">
+          <span class="label">Total income</span>
+          <span class="value income" id="v-income">&nbsp;</span>
+        </div>
+        <div class="card stat">
+          <span class="label">Total expenses</span>
+          <span class="value expense" id="v-expense">&nbsp;</span>
+        </div>
+        <div class="card stat">
+          <span class="label">Savings rate</span>
+          <span class="value" id="v-rate">&nbsp;</span>
+          <span class="note">Share of income you kept</span>
+        </div>
+      </div>
+
+      <section class="card" aria-labelledby="bycat-title">
+        <h2 id="bycat-title">Spending by category</h2>
+        <div id="cat-body"></div>
+      </section>
+
+      <section class="card" aria-labelledby="trend-title">
+        <h2 id="trend-title">Expenses by month</h2>
+        <div id="trend-body"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/mock.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/reports.js"></script>
+</body>
+</html>
