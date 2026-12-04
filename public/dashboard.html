@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard - Expense Tracker</title>
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dark.css">
+  <script src="js/theme.js"></script>
+</head>
+<body class="app-body" data-page="dashboard">
+  <header class="topbar" id="topbar"></header>
+  <div class="app-shell">
+    <nav class="sidebar" id="sidebar" aria-label="Main"></nav>
+
+    <main class="main">
+      <div class="page-head">
+        <div>
+          <h1>Dashboard</h1>
+          <p id="subtitle">Your money at a glance</p>
+        </div>
+        <div class="head-actions">
+          <label class="sr-only" for="month">Month</label>
+          <select class="select select-inline" id="month"></select>
+          <a class="btn btn-primary" href="expenses.html">Add expense</a>
+        </div>
+      </div>
+
+      <div id="banners"></div>
+
+      <div class="grid stats">
+        <div class="card stat">
+          <span class="label">Total income</span>
+          <span class="value income" id="v-income">&nbsp;</span>
+          <span class="note" id="n-income"></span>
+        </div>
+        <div class="card stat">
+          <span class="label">Total expenses</span>
+          <span class="value expense" id="v-expense">&nbsp;</span>
+          <span class="note" id="n-expense"></span>
+        </div>
+        <div class="card stat">
+          <span class="label">Balance</span>
+          <span class="value" id="v-balance">&nbsp;</span>
+          <span class="note">Income minus expenses</span>
+        </div>
+      </div>
+
+      <div class="grid">
+        <section class="card" aria-labelledby="cat-title">
+          <h2 id="cat-title">Spending by category</h2>
+          <div id="cat-body"><div class="state" role="status"><div class="spinner"></div><span>Loading...</span></div></div>
+        </section>
+
+        <section class="card" aria-labelledby="trend-title">
+          <h2 id="trend-title">Monthly expenses</h2>
+          <div id="trend-body"><div class="state" role="status"><div class="spinner"></div><span>Loading...</span></div></div>
+        </section>
+      </div>
+
+      <section class="card" aria-labelledby="recent-title">
+        <div class="card-head">
+          <h2 id="recent-title">Recent transactions</h2>
+          <a href="expenses.html" class="link-btn">View all</a>
+        </div>
+        <div id="recent-body"><div class="state" role="status"><div class="spinner"></div><span>Loading...</span></div></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/mock.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

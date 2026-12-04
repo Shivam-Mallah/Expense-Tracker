@@ -1,0 +1,49 @@
+/* ==========================================================================
+   Expense Tracker - dark.css
+   Dark mode = same CSS, different variable values.
+   theme.js adds data-theme="dark" on <html> when the user switches it on.
+   ========================================================================== */
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #0f1420;
+  --surface: #171e2e;
+  --text: #eef1f7;
+  --text-soft: #c4cbda;
+  --muted: #98a2b8;
+  --border: #283147;
+  --line: #222b3f;
+  --line-strong: #35405a;
+  --input-border: #55617c;
+
+  --primary: #5b8cff;
+  --primary-hover: #7aa2ff;
+  --primary-soft: #1f2f58;
+  --primary-ink: #c9d8ff;
+
+  --income: #3ddbb0;
+  --expense: #ff8a7d;
+
+  --ok-bg: #12331f;   --ok-ink: #9fe3b9;
+  --warn-bg: #3a2b0c; --warn-ink: #f6d58f; --warn-border: #6b5217;
+  --bad-bg: #3d1713;  --bad-ink: #ffb4aa;  --bad-border: #7a2c25;
+  --track: #2a3349;
+
+  --shadow: none;
+}
+
+/* Buttons that use --primary as a background need dark text/white contrast */
+html[data-theme="dark"] .btn-primary { color: #0b1020; }
+html[data-theme="dark"] .btn-danger { background: #d9463a; color: #fff; }
+html[data-theme="dark"] .icon-btn.danger { color: var(--expense); }
+html[data-theme="dark"] .toast { background: #eef1f7; color: #14171f; }
+html[data-theme="dark"] .toast.error { background: #d9463a; color: #fff; }
+html[data-theme="dark"] .hero .btn-primary,
+html[data-theme="dark"] .auth-card .btn-primary { color: #0b1020; }
+html[data-theme="dark"] dialog.modal::backdrop { background: rgba(0, 0, 0, 0.65); }
+html[data-theme="dark"] :focus-visible { outline-color: #7aa2ff; }
+
+/* Landing / login side panel is already dark; keep it a touch deeper */
+html[data-theme="dark"] .auth-side,
+html[data-theme="dark"] .hero { background: #0a1022; }

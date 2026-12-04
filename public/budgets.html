@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Budgets - Expense Tracker</title>
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dark.css">
+  <script src="js/theme.js"></script>
+</head>
+<body class="app-body" data-page="budgets">
+  <header class="topbar" id="topbar"></header>
+  <div class="app-shell">
+    <nav class="sidebar" id="sidebar" aria-label="Main"></nav>
+
+    <main class="main">
+      <div class="page-head">
+        <div>
+          <h1>Budgets</h1>
+          <p id="subtitle">Monthly limits per category</p>
+        </div>
+        <div class="head-actions">
+          <label class="sr-only" for="month">Month</label>
+          <select class="select select-inline" id="month"></select>
+        </div>
+      </div>
+
+      <section class="card" aria-labelledby="set-title">
+        <h2 id="set-title">Set a budget</h2>
+        <form id="set-form" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="bcat">Category</label>
+              <select class="select" id="bcat"></select>
+            </div>
+            <div class="field">
+              <label for="limit">Monthly limit (&#8377;)</label>
+              <input class="input" id="limit" type="number" min="1" step="1" inputmode="numeric" placeholder="e.g. 6000">
+            </div>
+            <button type="submit" class="btn btn-primary" id="set-btn">Save budget</button>
+          </div>
+          <p style="margin-top:10px;font-size:13px;color:var(--muted)">Setting a limit for a category that already has one will replace it.</p>
+          <div id="set-msg" role="alert" hidden style="margin-top:12px"></div>
+        </form>
+      </section>
+
+      <div id="budget-body"></div>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/mock.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/budgets.js"></script>
+</body>
+</html>

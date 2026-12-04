@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expense Tracker - Know where your money goes</title>
+  <meta name="description" content="Record daily spending, set monthly budgets and see simple reports.">
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dark.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <header class="landing-nav">
+    <a class="brand" href="index.html">
+      <svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" style="fill:var(--primary)"/><rect x="9" y="19" width="4" height="8" rx="1" fill="#fff"/><rect x="16" y="13" width="4" height="14" rx="1" fill="#fff"/><rect x="23" y="8" width="4" height="19" rx="1" fill="#fff"/></svg>
+      <span>Expense Tracker</span>
+    </a>
+    <nav class="nav-actions" aria-label="Account">
+      <button type="button" class="btn btn-outline btn-sm" id="theme-btn">Dark mode</button>
+      <a class="btn btn-outline btn-sm" href="login.html">Sign in</a>
+      <a class="btn btn-primary btn-sm" href="register.html">Get started</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Know where your money goes.</h1>
+      <p>Record daily spending, set monthly budgets and see simple reports, all in one place.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="register.html">Create a free account</a>
+        <a class="btn btn-outline" href="login.html">I already have an account</a>
+      </div>
+    </section>
+
+    <section class="features" aria-label="Features">
+      <article class="card">
+        <div class="feat-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div>
+        <h3>Add income and expenses in seconds</h3>
+        <p>One short form. Pick a category, enter the amount and you are done. Edit or delete any time.</p>
+      </article>
+      <article class="card">
+        <div class="feat-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></div>
+        <h3>Get a warning before you cross a budget</h3>
+        <p>Set a monthly limit for each category. Progress bars turn orange, then red when you go over.</p>
+      </article>
+      <article class="card">
+        <div class="feat-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div>
+        <h3>Charts and CSV reports every month</h3>
+        <p>See spending by category and month-by-month trends. Download a CSV for any month.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="landing-foot">BCA final year project</footer>
+
+  <script src="js/ui.js"></script>
+  <script>
+    // Dark mode button for the landing page (ui.js is only used here for the Theme icons)
+    (function () {
+      var btn = document.getElementById("theme-btn");
+      function label() { btn.textContent = Theme.isDark() ? "Light mode" : "Dark mode"; }
+      btn.addEventListener("click", function () { Theme.toggle(); });
+      window.addEventListener("themechange", label);
+      label();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Income - Expense Tracker</title>
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dark.css">
+  <script src="js/theme.js"></script>
+</head>
+<body class="app-body" data-page="income">
+  <header class="topbar" id="topbar"></header>
+  <div class="app-shell">
+    <nav class="sidebar" id="sidebar" aria-label="Main"></nav>
+
+    <main class="main">
+      <div class="page-head">
+        <div>
+          <h1>Income</h1>
+          <p>Record salary, freelance work and any other money coming in</p>
+        </div>
+      </div>
+
+      <section class="card" aria-labelledby="add-title">
+        <h2 id="add-title">Add income</h2>
+        <form id="add-form" novalidate>
+          <div class="form-row">
+            <div class="field grow">
+              <label for="source">Source</label>
+              <input class="input" id="source" type="text" maxlength="100" placeholder="e.g. Salary, Freelance, Gift">
+            </div>
+            <div class="field narrow">
+              <label for="amount">Amount (&#8377;)</label>
+              <input class="input" id="amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="e.g. 25000">
+            </div>
+            <div class="field">
+              <label for="date">Date</label>
+              <input class="input" id="date" type="date">
+            </div>
+            <button type="submit" class="btn btn-primary" id="add-btn">Save income</button>
+          </div>
+          <div id="add-msg" role="alert" hidden style="margin-top:12px"></div>
+        </form>
+      </section>
+
+      <section class="card" aria-labelledby="list-title">
+        <div class="card-head">
+          <h2 id="list-title">Income history</h2>
+          <strong id="total" class="text-income"></strong>
+        </div>
+
+        <form id="filter-form" novalidate>
+          <div class="form-row filter-row">
+            <div class="field">
+              <label for="f-from">From</label>
+              <input class="input" id="f-from" type="date">
+            </div>
+            <div class="field">
+              <label for="f-to">To</label>
+              <input class="input" id="f-to" type="date">
+            </div>
+            <button type="submit" class="btn btn-outline">Apply</button>
+            <button type="button" class="btn btn-outline" id="f-reset">Show all</button>
+          </div>
+          <div id="filter-msg" role="alert" hidden style="margin-top:12px"></div>
+        </form>
+
+        <div id="list-body"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/mock.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/income.js"></script>
+</body>
+</html>
